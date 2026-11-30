@@ -8,6 +8,6 @@ namespace UP_02._01_Nikolaeva
 {
     public static class UserData
     {
-        public static Users currentUser { get; set; }
+        public static User currentUser { get; set; }
     }
 }

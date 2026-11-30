@@ -21,12 +21,35 @@ namespace UP_02._01_Nikolaeva.Pages
     public partial class ProductsPage : Page
     {
         private List<Product> _products;
+        private string search, filtr, sort;
+        private List<string> filrtList, sortList;
+        
         public ProductsPage()
         {
             InitializeComponent();
-            _products = Core.context.Products.ToList();
+            _products = Core.context.Product.ToList();
             ListBoxProducts.ItemsSource = _products;
             TxtBlockFIO.DataContext = UserData.currentUser;
+        }
+
+        private void LoadSort()
+        {
+
+        }
+
+        private void TxtBoxSearch_TextChanged(object sender, TextChangedEventArgs e)
+        {
+
+        }
+
+        private void ComboSort_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+
+        }
+
+        private void SearchSort()
+        {
+
         }
     }
 }

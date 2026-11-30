@@ -36,10 +36,10 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="EntityFramework">
-      <HintPath>..\..\UP_01.01_Nikolaeva_4ISIP223\UP_01.04_Nikolaeva_4ISIP223\Properties\EntityFramework.dll</HintPath>
+      <HintPath>Properties\EntityFramework.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework.SqlServer">
-      <HintPath>..\..\UP_01.01_Nikolaeva_4ISIP223\UP_01.04_Nikolaeva_4ISIP223\Properties\EntityFramework.SqlServer.dll</HintPath>
+      <HintPath>Properties\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />

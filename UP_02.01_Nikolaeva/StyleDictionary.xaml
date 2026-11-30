@@ -6,7 +6,7 @@
     </Style>
 
     <Style TargetType="TextBlock">
-        <Setter Property="FontSize" Value="22"/>
+        <Setter Property="FontSize" Value="18"/>
     </Style>
     
 </ResourceDictionary>
