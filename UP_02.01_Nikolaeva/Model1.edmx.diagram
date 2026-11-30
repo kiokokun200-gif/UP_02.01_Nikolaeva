@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="c60f7a0f3e05432b9216ef193ae56c6c" Name="Diagram1">
+        <EntityTypeShape EntityType="BikesModel.Manufacturer" Width="1.5" PointX="0.75" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BikesModel.Order" Width="1.5" PointX="3" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BikesModel.OrderStatus" Width="1.5" PointX="0.75" PointY="9.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BikesModel.PickupPoint" Width="1.5" PointX="0.75" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BikesModel.Product" Width="1.5" PointX="3" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BikesModel.ProductCategory" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BikesModel.ProductOrder" Width="1.5" PointX="5.25" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BikesModel.Role" Width="1.5" PointX="1.5" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BikesModel.Supplier" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BikesModel.User" Width="1.5" PointX="0.75" PointY="14.125" IsExpanded="true" />
+        <AssociationConnector Association="BikesModel.FK_Products_Manufacturers" ManuallyRouted="false" />
+        <AssociationConnector Association="BikesModel.FK_Orders_OrderStatuses" ManuallyRouted="false" />
+        <AssociationConnector Association="BikesModel.FK_Orders_PickupPoints" ManuallyRouted="false" />
+        <AssociationConnector Association="BikesModel.FK_Orders_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="BikesModel.FK_ProductsOrders_Orders" ManuallyRouted="false" />
+        <AssociationConnector Association="BikesModel.FK_Products_ProductsCategory" ManuallyRouted="false" />
+        <AssociationConnector Association="BikesModel.FK_Products_Suppliers" ManuallyRouted="false" />
+        <AssociationConnector Association="BikesModel.FK_ProductsOrders_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="BikesModel.FK_Users_Roles" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

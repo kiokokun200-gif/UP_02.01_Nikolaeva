@@ -1,0 +1,98 @@
+﻿<Page x:Class="UP_02._01_Nikolaeva.Pages.ProductsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:UP_02._01_Nikolaeva.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="ProductsPage">
+
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Button x:Name="BtnBackAuth" Content="На авторизацию" HorizontalAlignment="Left" Margin="10"/>
+
+        <TextBlock Text="{Binding FIO}" HorizontalAlignment="Right" x:Name="TxtBlockFIO"/>
+
+        <ListBox Grid.Row="1" x:Name="ListBoxProducts" d:ItemsSource="{d:SampleData ItemCount=5}" HorizontalContentAlignment="Stretch" >
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid>
+                        <Grid.Style>
+                            <Style TargetType="Grid">
+
+
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding DiscountOver15}" Value="True">
+                                        <Setter Property="Background" Value="#483D8B"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsOutOfStock}" Value="True">
+                                        <Setter Property="Background" Value="#FFB9B9B9"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+
+                        </Grid.Style>
+
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Image Source="{Binding CoverPath}" Width="150" Margin="10"/>
+
+                        <StackPanel Grid.Column="1">
+                            <StackPanel Orientation="Horizontal">
+
+                                <TextBlock Text="{Binding ProductCategory.Name, StringFormat={}{0} | }" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding Name}" FontWeight="Bold" Margin="10 0"/>
+
+                            </StackPanel>
+
+                            <TextBlock Text="{Binding Description, StringFormat=Описание: {0}}"/>
+                            <TextBlock Text="{Binding Manufacturer.Name, StringFormat=Производитель: {0}}"/>
+                            <TextBlock Text="{Binding Supplier.Name, StringFormat=Поставщик: {0}}"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Цена: "/>
+
+                                <TextBlock Text="{Binding Price, StringFormat={}{0:F2}}" Foreground="Red" FontSize="20" TextDecorations="Strikethrough">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Visible"/>
+
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding HasDiscount}" Value="False">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+
+                                        </Style>
+                                    </TextBlock.Style>
+
+                                </TextBlock>
+
+                                <TextBlock Text="{Binding FinalPrice}" FontSize="20" Margin="10 0"/>
+
+
+                            </StackPanel>
+                            <TextBlock Text="{Binding UnitMeasurement, StringFormat=Единица измерения: {0}}"/>
+                            <TextBlock Text="{Binding QuantityStock, StringFormat=Количество на складе: {0}}"/>
+
+                        </StackPanel>
+
+                        <TextBlock Text="{Binding Discount, StringFormat={}{0} % }" VerticalAlignment="Center" Grid.Column="2"/>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+
+        </ListBox>
+
+    </Grid>
+</Page>
