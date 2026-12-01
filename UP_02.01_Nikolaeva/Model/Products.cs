@@ -14,8 +14,9 @@ namespace UP_02._01_Nikolaeva
         {
             get
             {
-                string fileName = string.IsNullOrEmpty(CoverPath) ? "picture.png" : CoverPath;
-                return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images", fileName);
+                string folder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images");
+                string fileName = string.IsNullOrEmpty(CoverPath) || !File.Exists(Path.Combine(folder, CoverPath)) ? "picture.png" : CoverPath;
+                return Path.Combine(folder, fileName);
             }
         }
 

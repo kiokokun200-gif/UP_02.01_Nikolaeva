@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Win32;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -26,6 +27,12 @@ namespace UP_02._01_Nikolaeva.Pages
             InitializeComponent();
             _product = product;
             DataContext = _product;
+        }
+
+        private void BtnChangeImage_Click(object sender, RoutedEventArgs e)
+        {
+            var res = new OpenFileDialog();
+            res.Filter = "(*.png)|*.png|(*.jpg)|*.jpg";
         }
     }
 }

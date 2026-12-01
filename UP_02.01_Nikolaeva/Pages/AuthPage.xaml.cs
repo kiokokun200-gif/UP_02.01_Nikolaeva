@@ -40,6 +40,8 @@ namespace UP_02._01_Nikolaeva.Pages
                 return;
             }
             MessageHelper.ShowInfo("Успешный вход");
+            TxtBoxLogin.Clear();
+            Password.Clear();
 
             NavigationService.Navigate(new ProductsPage());
         }
