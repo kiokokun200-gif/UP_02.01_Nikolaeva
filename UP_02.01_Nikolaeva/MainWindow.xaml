@@ -7,12 +7,16 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-        <Grid x:Name="GridFIOBack" Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid x:Name="GridFIOBack" Margin="10" Grid.Row="0" >
             <TextBlock Text="{Binding FIO}" VerticalAlignment="Top" HorizontalAlignment="Right"/>
             <Button x:Name="BtnBack" Content="Назад" HorizontalAlignment="Left" VerticalAlignment="Top" Click="BtnBack_Click"/>
 
         </Grid>
-        <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden" Source="\Pages\AuthPage.xaml" Navigated="MainFrame_Navigated"/>
+        <Frame Grid.Row="1" x:Name="MainFrame" NavigationUIVisibility="Hidden" Source="\Pages\AuthPage.xaml" Navigated="MainFrame_Navigated"/>
        
     </Grid>
 </Window>

@@ -44,7 +44,7 @@
 
 
             <TextBlock Text="Категория товара: "  Grid.Row="1"/>
-            <ComboBox x:Name="СomboCategory" SelectedValue="{Binding ProductCategoryId, Mode=TwoWay}" SelectedValuePath="ID" DisplayMemberPath="Name" Width="200" Grid.Column="1" Grid.Row="1" />
+            <ComboBox x:Name="ComboCategory" SelectedValue="{Binding ProductCategoryId, Mode=TwoWay}" SelectedValuePath="ID" DisplayMemberPath="Name" Width="200" Grid.Column="1" Grid.Row="1" />
 
 
             <TextBlock Text="Описание товара: " Grid.Column="0" Grid.Row="2"/>
@@ -69,8 +69,11 @@
 
             <TextBlock Text="Действующая скидка: " Grid.Column="0" Grid.Row="8"/>
             <TextBox x:Name="TextBoxDiscount" Text="{Binding Discount}" Width="200" Grid.Column="1" Grid.Row="8" PreviewTextInput="TextBoxDiscount_PreviewTextInput" />
-
-            <Button x:Name="BtnSave" Content="Сохранить" Grid.Row="9" Grid.ColumnSpan="2" Width="200" Margin="10" Click="BtnSave_Click"/>
+            <StackPanel Grid.Row="9" Orientation="Horizontal" Grid.ColumnSpan="2">
+                
+                <Button x:Name="BtnSave" Content="Сохранить"   Width="200" Margin="10" Click="BtnSave_Click"/>
+                <Button x:Name="BtnDelete" Content="Удалить" Width="200" Margin="10" Click="BtnDelete_Click"/>
+            </StackPanel>
 
         </Grid>
         

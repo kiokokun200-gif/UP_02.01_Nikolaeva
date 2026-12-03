@@ -46,7 +46,7 @@ namespace UP_02._01_Nikolaeva.Pages
         private void LoadDate()
         {
             productCategories = Core.context.ProductCategory.ToList();
-            СomboCategory.ItemsSource = productCategories;
+            ComboCategory.ItemsSource = productCategories;
             manufacturers = Core.context.Manufacturer.ToList();
             ComboManufacturer.ItemsSource = manufacturers;
             suppliers = Core.context.Supplier.ToList();
@@ -83,7 +83,7 @@ namespace UP_02._01_Nikolaeva.Pages
             string quantity = TextBoxQuantityInStock.Text;
             string discount = TextBoxDiscount.Text;
             if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(description) || string.IsNullOrEmpty(unitof) || 
-                string.IsNullOrEmpty(quantity) || string.IsNullOrEmpty(discount) || ComboManufacturer.SelectedItem == null || ComboSupplier.SelectedItem == null || СomboCategory.SelectedItem == null  )
+                string.IsNullOrEmpty(quantity) || string.IsNullOrEmpty(discount) || ComboManufacturer.SelectedItem == null || ComboSupplier.SelectedItem == null || ComboCategory.SelectedItem == null  )
             {
                 MessageHelper.ShowError("Заполните все поля");
                 return;
@@ -136,6 +136,19 @@ namespace UP_02._01_Nikolaeva.Pages
 
 
 
+        }
+
+        private void BtnDelete_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Core.context.Product.Remove(_product);
+                MessageHelper.ShowInfo("Товар удален");
+            }
+            catch (Exception ex)
+            {
+                MessageHelper.ShowError(ex.Message);
+            }
         }
     }
 }

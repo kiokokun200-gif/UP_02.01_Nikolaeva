@@ -6,7 +6,7 @@
       xmlns:local="clr-namespace:UP_02._01_Nikolaeva.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="Каталог товаров">
+      Title="Каталог товаров" Loaded="Page_Loaded">
 
     <Grid>
 
@@ -16,11 +16,12 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Button x:Name="BtnBackAuth" Content="На авторизацию" HorizontalAlignment="Left" Margin="10" />
+        <!--<Button x:Name="BtnBackAuth" Content="На авторизацию" HorizontalAlignment="Left" Margin="10" Click="BtnBackAuth_Click" />-->
+        <Button x:Name="BtnAddProduct" Content="Добавить продукт" Width="200" HorizontalAlignment="Left" Margin="10" Click="BtnAddProduct_Click"/>
 
         <TextBlock Text="{Binding FIO}" HorizontalAlignment="Right" x:Name="TxtBlockFIO"/>
 
-        <StackPanel Grid.Row="1" x:Name="StackSearch" Orientation="Horizontal">
+        <StackPanel Grid.Row="1" x:Name="StackSearch" Orientation="Horizontal" Margin="10">
             <TextBlock Text="Поиск "/>
             <TextBox x:Name="TxtBoxSearch" Width="150" Margin="5 0" TextChanged="TxtBoxSearch_TextChanged"/>
             <TextBlock Text="Сортировка " Margin="10 0"/>
@@ -30,7 +31,7 @@
         </StackPanel>
         
 
-        <ListBox Grid.Row="2" x:Name="ListBoxProducts" d:ItemsSource="{d:SampleData ItemCount=5}" 
+        <ListBox Margin="10" Grid.Row="2" x:Name="ListBoxProducts" d:ItemsSource="{d:SampleData ItemCount=5}" 
                  HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                  MouseDoubleClick="ListBoxProducts_MouseDoubleClick">
             <ListBox.ItemTemplate>

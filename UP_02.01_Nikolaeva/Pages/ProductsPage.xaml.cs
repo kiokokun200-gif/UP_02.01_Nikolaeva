@@ -76,12 +76,30 @@ namespace UP_02._01_Nikolaeva.Pages
         {
             var prod = ListBoxProducts.SelectedItem as Product;
             NavigationService.Navigate(new EditProductPage(prod));
+            _products = Core.context.Product.ToList();
+            ListBoxProducts.SelectedItem = _products;
 
+        }
+
+        private void BtnBackAuth_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new AuthPage());
+        }
+
+        private void BtnAddProduct_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new EditProductPage());
+        }
+
+        private void Page_Loaded(object sender, RoutedEventArgs e)
+        {
+            _products = Core.context.Product.ToList();
+            ListBoxProducts.ItemsSource = _products;
         }
 
         private void SearchSort()
         {
-            List<Product> selectedProducts = _products.ToList();
+            List<Product> selectedProducts = _products?.ToList();
             string search = TxtBoxSearch.Text.ToLower();
             selectedProducts = selectedProducts.Where(p => p.Name.ToLower().Contains(search)
             || p.UnitOfMeasurement.ToLower().Contains(search)
