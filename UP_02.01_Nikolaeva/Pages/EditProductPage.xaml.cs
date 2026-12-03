@@ -22,11 +22,36 @@ namespace UP_02._01_Nikolaeva.Pages
     public partial class EditProductPage : Page
     {
         private Product _product;
-        public EditProductPage(Product product)
+        private List<ProductCategory> productCategories;
+        private List<Manufacturer> manufacturers;
+        private List<Supplier> suppliers;
+        private bool isNew = false;
+        public EditProductPage(Product product = null)
         {
             InitializeComponent();
-            _product = product;
+            LoadDate();
+            if (product != null)
+            { 
+                _product = product;
+                
+            }
+            else
+            {
+                isNew = true;
+                _product = new Product();
+            }
             DataContext = _product;
+        }
+
+        private void LoadDate()
+        {
+            productCategories = Core.context.ProductCategory.ToList();
+            СomboCategory.ItemsSource = productCategories;
+            manufacturers = Core.context.Manufacturer.ToList();
+            ComboManufacturer.ItemsSource = manufacturers;
+            suppliers = Core.context.Supplier.ToList();
+            ComboSupplier.ItemsSource = suppliers;
+
         }
 
         private void BtnChangeImage_Click(object sender, RoutedEventArgs e)
@@ -54,6 +79,62 @@ namespace UP_02._01_Nikolaeva.Pages
             string name = TxtBoxName.Text;
             string description = TextBoxDescription.Text;
             string unitof = TextBoxUnitMeasurement.Text;
+            string price = TextBoxPrice.Text;
+            string quantity = TextBoxQuantityInStock.Text;
+            string discount = TextBoxDiscount.Text;
+            if (string.IsNullOrEmpty(name) || string.IsNullOrEmpty(description) || string.IsNullOrEmpty(unitof) || 
+                string.IsNullOrEmpty(quantity) || string.IsNullOrEmpty(discount) || ComboManufacturer.SelectedItem == null || ComboSupplier.SelectedItem == null || СomboCategory.SelectedItem == null  )
+            {
+                MessageHelper.ShowError("Заполните все поля");
+                return;
+
+            }
+            int quan = int.Parse(quantity);
+            if(quan < 0)
+            {
+                MessageHelper.ShowError("Количество должно быть положительным");
+                return;
+            }
+            int disc = int.Parse(discount);
+            if (disc < 0 || disc > 100)
+            {
+                MessageHelper.ShowError("Скидка от 0 до 100");
+                return;
+            }
+            decimal dprice;
+            string err;
+            if (!PriceParser.TryParse(price, out dprice, out err)) {
+                MessageHelper.ShowError(err);
+                return;
+            }
+
+            _product.Name = name;
+            _product.Description = description;
+            //_product.Manufacturer = (Manufacturer)ComboManufacturer.SelectedItem;
+            //_product.Supplier = (Supplier)ComboSupplier.SelectedItem;
+            _product.Price = dprice;
+            _product.Discount = disc;
+            _product.UnitOfMeasurement = unitof;
+            //_product.ProductCategory = (ProductCategory)СomboCategory.SelectedItem;
+            _product.QuntityInStock = quan;
+            if(isNew )
+            {
+                Core.context.Product.Add(_product);
+            }
+            try
+            {
+                Core.context.SaveChanges();
+
+            }
+            catch (Exception ex)
+            {
+                MessageHelper.ShowError(ex.Message); return;
+            }
+
+            MessageHelper.ShowInfo("Изменения сохранены");
+            NavigationService.GoBack();
+
+
 
         }
     }
