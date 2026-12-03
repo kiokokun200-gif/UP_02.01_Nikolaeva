@@ -33,6 +33,12 @@ namespace UP_02._01_Nikolaeva.Pages
         {
             var res = new OpenFileDialog();
             res.Filter = "(*.png)|*.png|(*.jpg)|*.jpg";
+            if (res.ShowDialog() == true)
+            {
+                _product.ImagePath = res.FileName;
+
+                ProductImage.Source = new BitmapImage(new Uri(_currentProduct.ImagePath));
+            }
         }
     }
 }

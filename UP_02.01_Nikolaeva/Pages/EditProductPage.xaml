@@ -15,7 +15,7 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel>
-            <Image Source="{Binding ImagePath}" Width="300" Height="400"  />
+            <Image Source="{Binding ImagePath}"  Width="300" Height="400"  />
             <Button x:Name="BtnChangeImage" Content="Изменить изображение" Margin="10" Click="BtnChangeImage_Click"/>
         </StackPanel>
         
