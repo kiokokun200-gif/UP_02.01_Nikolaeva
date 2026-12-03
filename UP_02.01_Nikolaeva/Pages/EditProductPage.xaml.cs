@@ -37,8 +37,24 @@ namespace UP_02._01_Nikolaeva.Pages
             {
                 _product.ImagePath = res.FileName;
 
-                ProductImage.Source = new BitmapImage(new Uri(_currentProduct.ImagePath));
+                DataContext = null;
+                DataContext = _product;
             }
+        }
+
+        
+
+        private void TextBoxDiscount_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            e.Handled = !char.IsDigit(e.Text[0]);
+        }
+
+        private void BtnSave_Click(object sender, RoutedEventArgs e)
+        {
+            string name = TxtBoxName.Text;
+            string description = TextBoxDescription.Text;
+            string unitof = TextBoxUnitMeasurement.Text;
+
         }
     }
 }

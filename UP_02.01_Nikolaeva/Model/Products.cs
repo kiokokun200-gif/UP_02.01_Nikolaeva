@@ -18,6 +18,20 @@ namespace UP_02._01_Nikolaeva
                 string fileName = string.IsNullOrEmpty(CoverPath) || !File.Exists(Path.Combine(folder, CoverPath)) ? "picture.png" : CoverPath;
                 return Path.Combine(folder, fileName);
             }
+            set
+            {
+                try
+                {
+                    string imagesFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images");
+                    string fileName = Path.GetFileName(value);
+                    string destinationPath = Path.Combine(imagesFolder, fileName);
+                    File.Copy(value, destinationPath, true);
+                    CoverPath = fileName;
+                }
+                catch (Exception ex) {
+                    MessageHelper.ShowError(ex.Message);
+                }
+            }
         }
 
         public bool DiscountOver15 => Discount >= 15;

@@ -19,7 +19,7 @@
             <Button x:Name="BtnChangeImage" Content="Изменить изображение" Margin="10" Click="BtnChangeImage_Click"/>
         </StackPanel>
         
-        <Grid Grid.Column="1">
+        <Grid Grid.Column="1" Margin="10">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="auto"/>
                 <ColumnDefinition Width="auto"/>
@@ -44,36 +44,33 @@
 
 
             <TextBlock Text="Категория товара: "  Grid.Row="1"/>
-            <ComboBox x:Name="СomboCategory" Width="200" Grid.Column="1" Grid.Row="1" />
+            <ComboBox x:Name="СomboCategory" SelectedValue="{Binding ProductCategoryId, Mode=TwoWay}" SelectedValuePath="ID" DisplayMemberPath="Name" Width="200" Grid.Column="1" Grid.Row="1" />
 
 
             <TextBlock Text="Описание товара: " Grid.Column="0" Grid.Row="2"/>
-            <TextBox x:Name="TextBoxDescription" Width="200" Grid.Column="1" Grid.Row="2" />
+            <TextBox x:Name="TextBoxDescription" Width="200" Height="50" Grid.Column="1" Grid.Row="2" TextWrapping="Wrap"/>
             
             <TextBlock Text="Производитель: " Grid.Column="0" Grid.Row="3"/>
-            <ComboBox x:Name="ComboManufacturer" Width="200" Grid.Column="1" Grid.Row="3" />
+            <ComboBox x:Name="ComboManufacturer" Width="200" Grid.Column="1" Grid.Row="3" SelectedValue="{Binding ManufacturerId, Mode=TwoWay}" SelectedValuePath="ID" DisplayMemberPath="Name"/>
 
             <TextBlock Text="Поставщик: " Grid.Column="0" Grid.Row="4"/>
-            <ComboBox x:Name="ComboSupplier" Width="200" Grid.Column="1" Grid.Row="4" />
+            <ComboBox x:Name="ComboSupplier" Width="200" Grid.Column="1" Grid.Row="4" SelectedValue="{Binding SupplierId, Mode=TwoWay}" SelectedValuePath="ID" DisplayMemberPath="Name" />
 
 
             <TextBlock Text="Цена: " Grid.Column="0" Grid.Row="5"/>
-            <TextBox x:Name="TextBoxPrice" Width="200" Grid.Column="1" Grid.Row="5" />
+            <TextBox x:Name="TextBoxPrice" Width="200" Grid.Column="1" Grid.Row="5"  />
 
             <TextBlock Text="Единица измерения: " Grid.Column="0" Grid.Row="6"/>
-            <TextBox x:Name="TextBoxUnitMeasurement" Width="200" Grid.Column="1" Grid.Row="6" />
+            <TextBox x:Name="TextBoxUnitMeasurement" Width="200" Grid.Column="1" Grid.Row="6"  />
 
             <TextBlock Text="Количество на складе: " Grid.Column="0" Grid.Row="7"/>
-            <TextBox x:Name="TextBoxQuantityInStock" Width="200" Grid.Column="1" Grid.Row="7" />
+            <TextBox x:Name="TextBoxQuantityInStock" Width="200" Grid.Column="1" Grid.Row="7"  />
 
 
             <TextBlock Text="Действующая скидка: " Grid.Column="0" Grid.Row="8"/>
-            <TextBox x:Name="TextBoxDiscount" Width="200" Grid.Column="1" Grid.Row="8" />
+            <TextBox x:Name="TextBoxDiscount" Width="200" Grid.Column="1" Grid.Row="8" PreviewTextInput="TextBoxDiscount_PreviewTextInput" />
 
-            <Button x:Name="BtnSave" Content="Сохранить" Grid.Row="9" Grid.ColumnSpan="2" Width="200" Margin="10"/>
-
-
-
+            <Button x:Name="BtnSave" Content="Сохранить" Grid.Row="9" Grid.ColumnSpan="2" Width="200" Margin="10" Click="BtnSave_Click"/>
 
         </Grid>
         
