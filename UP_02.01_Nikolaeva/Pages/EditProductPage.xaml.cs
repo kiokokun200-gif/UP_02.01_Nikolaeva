@@ -33,12 +33,16 @@ namespace UP_02._01_Nikolaeva.Pages
             if (product != null)
             { 
                 _product = product;
-                
+                Title = "Редактирование товара";
+
+
             }
             else
             {
                 isNew = true;
                 _product = new Product();
+                Title = "Добавление товара";
+
             }
             DataContext = _product;
         }
@@ -73,7 +77,11 @@ namespace UP_02._01_Nikolaeva.Pages
         {
             e.Handled = !char.IsDigit(e.Text[0]);
         }
-
+        /// <summary>
+        /// Метод выполняет проверку корректного заполнения полей товара и сохранение в базу данных
+        /// </summary>
+        /// <param name="sender">Источник события</param>
+        /// <param name="e">Объект, содержащий данные о событии</param>
         private void BtnSave_Click(object sender, RoutedEventArgs e)
         {
             string name = TxtBoxName.Text;
@@ -110,12 +118,12 @@ namespace UP_02._01_Nikolaeva.Pages
 
             _product.Name = name;
             _product.Description = description;
-            //_product.Manufacturer = (Manufacturer)ComboManufacturer.SelectedItem;
-            //_product.Supplier = (Supplier)ComboSupplier.SelectedItem;
+            _product.Manufacturer = (Manufacturer)ComboManufacturer.SelectedItem;
+            _product.Supplier = (Supplier)ComboSupplier.SelectedItem;
             _product.Price = dprice;
             _product.Discount = disc;
             _product.UnitOfMeasurement = unitof;
-            //_product.ProductCategory = (ProductCategory)СomboCategory.SelectedItem;
+            _product.ProductCategory = (ProductCategory)ComboCategory.SelectedItem;
             _product.QuntityInStock = quan;
             if(isNew )
             {
@@ -140,6 +148,11 @@ namespace UP_02._01_Nikolaeva.Pages
 
         private void BtnDelete_Click(object sender, RoutedEventArgs e)
         {
+            if (Core.context.ProductOrder.Any(p => p.ProductId == _product.ID))
+            {
+                MessageHelper.ShowError("Товар нельзя удалить, он содержится в заказах");
+                return;
+            }
             try
             {
                 Core.context.Product.Remove(_product);

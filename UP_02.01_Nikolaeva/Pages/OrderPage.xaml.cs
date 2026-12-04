@@ -25,21 +25,41 @@ namespace UP_02._01_Nikolaeva.Pages
         public OrderPage()
         {
             InitializeComponent();
-            orders = Core.context.Order.ToList();
-            ListBoxOrders.ItemsSource = orders;
 
+        }
+
+        /// <summary>
+        /// Метод выполняет загрузку данных о заказах из базы данных
+        /// </summary>
+        private void LoadOrders()
+        {
+            orders = Core.context.Order.ToList();
+            ListBoxOrders.ItemsSource = null;
+            ListBoxOrders.ItemsSource = orders;
         }
 
         private void BtnAddOrder_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.Navigate(new AddEditOrderPage());
-
+           
         }
 
         private void ListBoxOrders_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            Order order = ListBoxOrders.SelectedItem as Order;
-            NavigationService.Navigate(new AddEditOrderPage(order));
+            if (UserData.isAdmin)
+            {
+                Order order = ListBoxOrders.SelectedItem as Order;
+                NavigationService.Navigate(new AddEditOrderPage(order));
+            }
+            else return;
+        }
+
+        private void Page_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (Visibility == Visibility.Visible)
+            {
+                LoadOrders();
+            }
         }
     }
 }

@@ -46,6 +46,12 @@ namespace UP_02._01_Nikolaeva.Pages
             NavigationService.Navigate(new ProductsPage());
         }
 
+        /// <summary>
+        /// Метод выполняет аутентификацию пользователя и сохраняет текущего пользователя
+        /// </summary>
+        /// <param name="login">Логин пользователя</param>
+        /// <param name="password">Пароль пользователя</param>
+        /// <returns>Возвращает true если авторизация успешна и false если нет </returns>
         private bool Login(string login, string password)
         {
             var user = Core.context.User.FirstOrDefault(u => u.Login == login && u.Password == password);

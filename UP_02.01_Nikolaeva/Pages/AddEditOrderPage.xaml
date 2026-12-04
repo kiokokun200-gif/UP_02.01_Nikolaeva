@@ -8,7 +8,7 @@
       d:DesignHeight="450" d:DesignWidth="800"
       Title="AddEditOrderPage">
 
-    <Grid>
+    <Grid >
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="auto"/>
             <ColumnDefinition Width="auto"/>
@@ -25,9 +25,23 @@
         <TextBlock Text="Артикул: " Grid.Column="0" Grid.Row="0"/>
         <TextBox x:Name="TxtBoxArticle" Text="{Binding Article}" Width="200" Grid.Column="1" Grid.Row="0"/>
         <TextBlock Text="Статус: " Grid.Column="0" Grid.Row="1"/>
-        <ComboBox x:Name="ComboStatuses" SelectedValue="{Binding StatusId, Mode=TwoWay}" SelectedValuePath="ID" DisplayMemberPath="Name" Width="200" Grid.Column="1" Grid.Row="1"/>
+        <ComboBox x:Name="ComboStatuses" SelectedValue="{Binding StatusId}" SelectedValuePath="ID" DisplayMemberPath="StatusName" Width="200" Grid.Column="1" Grid.Row="1"/>
 
-        <TextBlock Text="Артикул: " Grid.Column="0" Grid.Row="0"/>
-        <ComboBox x:Name="ComboAddress" Text="{Binding Article}" Width="200" Grid.Column="1" Grid.Row="0"/>
+        <TextBlock Text="Адрес пункта выдачи: " Grid.Column="0" Grid.Row="2"/>
+        <ComboBox x:Name="ComboAddress" IsEditable="True" SelectedValue="{Binding PickupPointsId}" SelectedValuePath="ID" DisplayMemberPath="Address" Width="200" Grid.Column="1" Grid.Row="2"/>
+        
+        <TextBlock Text="Дата заказа: " Grid.Column="0" Grid.Row="3"/>
+        <DatePicker x:Name="DatePickOrder" Width="200" Grid.Column="1" Grid.Row="3" SelectedDate="{Binding DateOrder}" DisplayDateStart="2026-01-01" />
+
+        <TextBlock Text="Дата выдачи: " Grid.Column="0" Grid.Row="4"/>
+        <DatePicker x:Name="DatePickDelivery" Width="200" Grid.Column="1" Grid.Row="4" SelectedDate="{Binding DateDelivery}" DisplayDateStart="2026-01-01"/>
+
+        <StackPanel Orientation="Horizontal" Grid.ColumnSpan="2" Grid.Row="5">
+            
+            <Button x:Name="BtnSave" Content="Сохранить"  Margin="10" Width="150" Click="BtnSave_Click" Style="{StaticResource BtnAkcent}"/>
+            <Button x:Name="BtnDelete" Content="Удалить"  Margin="10" Width="150" Click="BtnDelete_Click"/>
+            
+        </StackPanel>
+
     </Grid>
 </Page>

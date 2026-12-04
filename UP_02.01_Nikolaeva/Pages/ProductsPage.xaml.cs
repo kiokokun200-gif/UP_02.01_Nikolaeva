@@ -27,10 +27,42 @@ namespace UP_02._01_Nikolaeva.Pages
         public ProductsPage()
         {
             InitializeComponent();
-            _products = Core.context.Product.ToList();
-            ListBoxProducts.ItemsSource = _products;
-            TxtBlockFIO.DataContext = UserData.currentUser;
+            LoadProducts();
             LoadSort();
+            LoadVisibility();
+        }
+        /// <summary>
+        /// Метод выполняет загрузку отображения элементов в зависимости от роли
+        /// </summary>
+        private void LoadVisibility()
+        {
+            if (UserData.isAdmin)
+            {
+                BtnOrders.Visibility = Visibility.Visible;
+                BtnAddProduct.Visibility = Visibility.Visible;
+                StackSearch.Visibility = Visibility.Visible;
+            }
+            else if(UserData.isMen)
+            {
+                BtnOrders.Visibility = Visibility.Visible;
+                BtnAddProduct.Visibility = Visibility.Collapsed;
+                StackSearch.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                BtnOrders.Visibility = Visibility.Collapsed;
+                BtnAddProduct.Visibility = Visibility.Collapsed;
+                StackSearch.Visibility = Visibility.Collapsed;
+            }
+            
+
+           
+        }
+        private void LoadProducts()
+        {
+            _products = Core.context.Product.ToList();
+            ListBoxProducts.ItemsSource = null;
+            ListBoxProducts.ItemsSource = _products;
         }
 
         private void LoadSort()
@@ -74,6 +106,7 @@ namespace UP_02._01_Nikolaeva.Pages
 
         private void ListBoxProducts_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
+            if(!UserData.isAdmin) return;
             var prod = ListBoxProducts.SelectedItem as Product;
             NavigationService.Navigate(new EditProductPage(prod));
             _products = Core.context.Product.ToList();
@@ -95,6 +128,19 @@ namespace UP_02._01_Nikolaeva.Pages
         {
             _products = Core.context.Product.ToList();
             ListBoxProducts.ItemsSource = _products;
+        }
+
+        private void BtnOrders_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new OrderPage());
+        }
+
+        private void Page_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if(Visibility == Visibility.Visible)
+            {
+                LoadProducts();
+            }
         }
 
         private void SearchSort()

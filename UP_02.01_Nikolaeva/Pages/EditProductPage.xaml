@@ -44,17 +44,17 @@
 
 
             <TextBlock Text="Категория товара: "  Grid.Row="1"/>
-            <ComboBox x:Name="ComboCategory" SelectedValue="{Binding ProductCategoryId, Mode=TwoWay}" SelectedValuePath="ID" DisplayMemberPath="Name" Width="200" Grid.Column="1" Grid.Row="1" />
+            <ComboBox x:Name="ComboCategory" SelectedValue="{Binding ProductCategoryId}" SelectedValuePath="ID" DisplayMemberPath="Name" Width="200" Grid.Column="1" Grid.Row="1" />
 
 
             <TextBlock Text="Описание товара: " Grid.Column="0" Grid.Row="2"/>
             <TextBox x:Name="TextBoxDescription" Text="{Binding Description}" Width="200" Height="50" Grid.Column="1" Grid.Row="2" TextWrapping="Wrap"/>
             
             <TextBlock Text="Производитель: " Grid.Column="0" Grid.Row="3"/>
-            <ComboBox x:Name="ComboManufacturer" Width="200" Grid.Column="1" Grid.Row="3" SelectedValue="{Binding ManufacturerId, Mode=TwoWay}" SelectedValuePath="ID" DisplayMemberPath="Name"/>
+            <ComboBox x:Name="ComboManufacturer" Width="200" Grid.Column="1" Grid.Row="3" SelectedValue="{Binding ManufacturerId}" SelectedValuePath="ID" DisplayMemberPath="Name"/>
 
             <TextBlock Text="Поставщик: " Grid.Column="0" Grid.Row="4"/>
-            <ComboBox x:Name="ComboSupplier" Width="200" Grid.Column="1" Grid.Row="4" SelectedValue="{Binding SupplierId, Mode=TwoWay}" SelectedValuePath="ID" DisplayMemberPath="Name" />
+            <ComboBox x:Name="ComboSupplier" Width="200" Grid.Column="1" Grid.Row="4" SelectedValue="{Binding SupplierId}" SelectedValuePath="ID" DisplayMemberPath="Name" />
 
 
             <TextBlock Text="Цена: " Grid.Column="0" Grid.Row="5"/>
@@ -70,8 +70,8 @@
             <TextBlock Text="Действующая скидка: " Grid.Column="0" Grid.Row="8"/>
             <TextBox x:Name="TextBoxDiscount" Text="{Binding Discount}" Width="200" Grid.Column="1" Grid.Row="8" PreviewTextInput="TextBoxDiscount_PreviewTextInput" />
             <StackPanel Grid.Row="9" Orientation="Horizontal" Grid.ColumnSpan="2">
-                
-                <Button x:Name="BtnSave" Content="Сохранить"   Width="200" Margin="10" Click="BtnSave_Click"/>
+
+                <Button x:Name="BtnSave" Content="Сохранить"   Width="200" Margin="10" Click="BtnSave_Click" Style="{StaticResource BtnAkcent}"/>
                 <Button x:Name="BtnDelete" Content="Удалить" Width="200" Margin="10" Click="BtnDelete_Click"/>
             </StackPanel>
 

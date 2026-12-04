@@ -6,14 +6,14 @@
       xmlns:local="clr-namespace:UP_02._01_Nikolaeva.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="OrderPage">
+      Title="Страница заказов" IsVisibleChanged="Page_IsVisibleChanged">
 
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <Button x:Name="BtnAddOrder" Content="Добавить заказ" Grid.Row="0" HorizontalAlignment="Left" Margin="10" Click="BtnAddOrder_Click"/>
+        <Button x:Name="BtnAddOrder" Content="Добавить заказ" Grid.Row="0" HorizontalAlignment="Left" Margin="10" Click="BtnAddOrder_Click" Style="{StaticResource BtnAkcent}"/>
         <ListBox Grid.Row="1" x:Name="ListBoxOrders" d:ItemsSource="{d:SampleData ItemCount=5}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch" Margin="10" MouseDoubleClick="ListBoxOrders_MouseDoubleClick">
             <ListBox.ItemTemplate>
                 <DataTemplate>
@@ -25,7 +25,7 @@
 
                         <StackPanel>
                             <TextBlock Text="{Binding Article}"/>
-                            <TextBlock Text="{Binding OrderStatus.Name}"/>
+                            <TextBlock Text="{Binding OrderStatus.StatusName}"/>
                             <TextBlock Text="{Binding PickupPoint.Address}"/>
                             <TextBlock Text="{Binding DateOrder, StringFormat={}{0:d}}"/>
                         </StackPanel>
