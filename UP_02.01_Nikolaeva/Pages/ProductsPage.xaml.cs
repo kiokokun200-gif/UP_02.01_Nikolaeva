@@ -109,8 +109,7 @@ namespace UP_02._01_Nikolaeva.Pages
             if(!UserData.isAdmin) return;
             var prod = ListBoxProducts.SelectedItem as Product;
             NavigationService.Navigate(new EditProductPage(prod));
-            _products = Core.context.Product.ToList();
-            ListBoxProducts.SelectedItem = _products;
+            
 
         }
 
@@ -124,11 +123,7 @@ namespace UP_02._01_Nikolaeva.Pages
             NavigationService.Navigate(new EditProductPage());
         }
 
-        private void Page_Loaded(object sender, RoutedEventArgs e)
-        {
-            _products = Core.context.Product.ToList();
-            ListBoxProducts.ItemsSource = _products;
-        }
+        
 
         private void BtnOrders_Click(object sender, RoutedEventArgs e)
         {
@@ -140,6 +135,7 @@ namespace UP_02._01_Nikolaeva.Pages
             if(Visibility == Visibility.Visible)
             {
                 LoadProducts();
+                SearchSort();
             }
         }
 

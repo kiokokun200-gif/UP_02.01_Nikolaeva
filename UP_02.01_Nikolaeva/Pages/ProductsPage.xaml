@@ -6,7 +6,7 @@
       xmlns:local="clr-namespace:UP_02._01_Nikolaeva.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="Каталог товаров" Loaded="Page_Loaded" IsVisibleChanged="Page_IsVisibleChanged">
+      Title="Каталог товаров"  IsVisibleChanged="Page_IsVisibleChanged">
 
     <Grid>
 
@@ -16,19 +16,17 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!--<Button x:Name="BtnBackAuth" Content="На авторизацию" HorizontalAlignment="Left" Margin="10" Click="BtnBackAuth_Click" />-->
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="10">
             <Button x:Name="BtnOrders" Content="Заказы" Margin="0 0 10 0" Click="BtnOrders_Click" />
             <Button x:Name="BtnAddProduct" Content="Добавить продукт" Width="200"  Click="BtnAddProduct_Click" Style="{StaticResource BtnAkcent}"/>
         </StackPanel>
 
-        <!--<TextBlock Text="{Binding FIO}" HorizontalAlignment="Right" x:Name="TxtBlockFIO"/>-->
 
         <StackPanel Grid.Row="1" x:Name="StackSearch" Orientation="Horizontal" Margin="10" Style="{StaticResource DopFon}">
             <TextBlock Text="Поиск "/>
             <TextBox x:Name="TxtBoxSearch" Width="150" Margin="5 0" TextChanged="TxtBoxSearch_TextChanged"/>
             <TextBlock Text="Сортировка " Margin="10 0"/>
-            <ComboBox x:Name="ComboSort" Width="150" SelectionChanged="ComboSort_SelectionChanged"/>
+            <ComboBox x:Name="ComboSort" Width="250" SelectionChanged="ComboSort_SelectionChanged" />
             <TextBlock Text="Фильтрация по размеру скидки"  Margin="10 0"/>
             <ComboBox x:Name="ComboFiltr" Width="150" SelectionChanged="ComboSort_SelectionChanged"/>
         </StackPanel>
