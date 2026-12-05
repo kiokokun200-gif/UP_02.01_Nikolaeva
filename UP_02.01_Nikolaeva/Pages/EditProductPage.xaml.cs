@@ -36,12 +36,14 @@ namespace UP_02._01_Nikolaeva.Pages
                 Title = "Редактирование товара";
 
 
+
             }
             else
             {
                 isNew = true;
                 _product = new Product();
                 Title = "Добавление товара";
+                TxtBlckID.Visibility = Visibility.Collapsed;
 
             }
             DataContext = _product;

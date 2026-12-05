@@ -25,6 +25,7 @@ namespace UP_02._01_Nikolaeva.Pages
         public OrderPage()
         {
             InitializeComponent();
+            if(UserData.isMen) BtnAddOrder.Visibility = Visibility.Collapsed;
 
         }
 

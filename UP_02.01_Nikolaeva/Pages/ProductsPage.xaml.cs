@@ -69,6 +69,7 @@ namespace UP_02._01_Nikolaeva.Pages
         {
             sortList = new List<string>()
             {
+                "Все",
                 "По возрастанию количества на складе",
                 "По убыванию количества на складе",
                 "По возрастанию цены",
@@ -156,6 +157,7 @@ namespace UP_02._01_Nikolaeva.Pages
 
             switch(sort)
             {
+
                 case "По возрастанию количества на складе":
                     selectedProducts = selectedProducts.OrderBy(p => p.QuntityInStock).ToList();
                     break;
