@@ -8,6 +8,6 @@ namespace UP_02._01_Nikolaeva
 {
     public static class Core
     {
-        public static ToysEntities context = new ToysEntities();
+        public static BuildingMaterialsEntities context = new BuildingMaterialsEntities();
     }
 }

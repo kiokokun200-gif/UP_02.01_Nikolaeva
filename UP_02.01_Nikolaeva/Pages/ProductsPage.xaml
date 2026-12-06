@@ -43,8 +43,8 @@
 
 
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding DiscountOver17}" Value="True">
-                                        <Setter Property="Background" Value="#FFDEAD"/>
+                                    <DataTrigger Binding="{Binding DiscountOver12}" Value="True">
+                                        <Setter Property="Background" Value="#F4A460"/>
                                     </DataTrigger>
                                     <DataTrigger Binding="{Binding IsOutOfStock}" Value="True">
                                         <Setter Property="Background" Value="#FF80BDFD"/>

@@ -5,7 +5,7 @@
         <Setter Property="Background" Value="White"/>
     </Style>
     <Style TargetType="StackPanel" x:Key="DopFon">
-        <Setter Property="Background" Value="#FFDEAD"/>
+        <Setter Property="Background" Value="#DAA520"/>
     </Style>
 
     <Style TargetType="TextBlock">
@@ -14,7 +14,7 @@
         
     </Style>
     <Style TargetType="Button" x:Key="BtnAkcent">
-        <Setter Property="Background" Value="#FFDEAD"/>
+        <Setter Property="Background" Value="#B8860B"/>
     </Style>
 
 
