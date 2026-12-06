@@ -8,7 +8,7 @@ namespace UP_02._01_Nikolaeva
 {
     public static class UserData
     {
-        public static User currentUser { get; set; }
+        public static User currentUser { get; set; } 
         public static bool isAdmin => currentUser?.RoleId == 1 ;
         
         public static bool isMen => currentUser?.RoleId == 2 ;

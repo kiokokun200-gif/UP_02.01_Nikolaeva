@@ -1,6 +1,7 @@
 ﻿using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -26,6 +27,8 @@ namespace UP_02._01_Nikolaeva.Pages
         private List<Manufacturer> manufacturers;
         private List<Supplier> suppliers;
         private bool isNew = false;
+        private BitmapImage _coverBitmap; 
+        private string _oldCoverPath;
         public EditProductPage(Product product = null)
         {
             InitializeComponent();
@@ -33,6 +36,7 @@ namespace UP_02._01_Nikolaeva.Pages
             if (product != null)
             { 
                 _product = product;
+                _oldCoverPath = _product.CoverPath;
                 Title = "Редактирование товара";
 
 
@@ -63,17 +67,57 @@ namespace UP_02._01_Nikolaeva.Pages
         private void BtnChangeImage_Click(object sender, RoutedEventArgs e)
         {
             var res = new OpenFileDialog();
-            res.Filter = "(*.png)|*.png|(*.jpg)|*.jpg";
+            res.Filter = "(*.jpg;*.png)|*.jpg;*.png";
+
             if (res.ShowDialog() == true)
             {
-                _product.ImagePath = res.FileName;
+                var filePath = res.FileName;
+                var bitmap = new BitmapImage();
 
-                DataContext = null;
-                DataContext = _product;
+                using (var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+                {
+                    bitmap.BeginInit();
+                    bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                    bitmap.StreamSource = stream;
+                    bitmap.EndInit();
+                }
+                bitmap.Freeze();
+
+                _coverBitmap = bitmap;
+                _product.CoverPath = System.IO.Path.GetFileName(filePath);
+
+                Image.Source = _coverBitmap;
+            }
+        }
+        private void SaveImg()
+        {
+            if (_coverBitmap == null) return;
+
+            string targetDir = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images");
+            Directory.CreateDirectory(targetDir);
+
+            string destPath = System.IO.Path.Combine(targetDir, _product.CoverPath);
+
+            if (!string.IsNullOrEmpty(_oldCoverPath) && !string.Equals(_oldCoverPath, "picture.png"))
+            {
+                string oldImgPath = System.IO.Path.Combine(targetDir, System.IO.Path.GetFileName(_oldCoverPath));
+                if (File.Exists(oldImgPath) && !string.Equals(destPath, oldImgPath, StringComparison.OrdinalIgnoreCase))
+                {
+                    File.Delete(oldImgPath);
+                }
+            }
+
+            var encoder = new JpegBitmapEncoder();
+            encoder.Frames.Add(BitmapFrame.Create(_coverBitmap));
+
+            using (var stream = new FileStream(destPath, FileMode.Create, FileAccess.Write, FileShare.None))
+            {
+                encoder.Save(stream);
             }
         }
 
-        
+
+
 
         private void TextBoxDiscount_PreviewTextInput(object sender, TextCompositionEventArgs e)
         {
@@ -127,6 +171,7 @@ namespace UP_02._01_Nikolaeva.Pages
             _product.UnitOfMeasurement = unitof;
             _product.ProductCategory = (ProductCategory)ComboCategory.SelectedItem;
             _product.QuntityInStock = quan;
+            SaveImg();
             if(isNew )
             {
                 Core.context.Product.Add(_product);
