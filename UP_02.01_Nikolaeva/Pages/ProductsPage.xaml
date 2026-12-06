@@ -27,7 +27,7 @@
             <TextBox x:Name="TxtBoxSearch" Width="150" Margin="5 0" TextChanged="TxtBoxSearch_TextChanged"/>
             <TextBlock Text="Сортировка " Margin="10 0"/>
             <ComboBox x:Name="ComboSort" Width="250" SelectionChanged="ComboSort_SelectionChanged" />
-            <TextBlock Text="Фильтрация по размеру скидки"  Margin="10 0"/>
+            <TextBlock Text="Фильтрация по поставщику"  Margin="10 0"/>
             <ComboBox x:Name="ComboFiltr" Width="150" SelectionChanged="ComboSort_SelectionChanged"/>
         </StackPanel>
         

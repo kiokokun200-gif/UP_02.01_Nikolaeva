@@ -164,31 +164,12 @@ namespace UP_02._01_Nikolaeva.Pages
                 case "По убыванию цены":
                     selectedProducts = selectedProducts.OrderByDescending(p => p.FinalPrice).ToList();
                     break;
-                case "По возрастанию действующей скидки":
-                    selectedProducts = selectedProducts.OrderBy(p => p.Discount).ToList();
-                    break;
-                case "По убыванию действующей скидки":
-                    selectedProducts = selectedProducts.OrderByDescending(p => p.Discount).ToList();
-                    break;
+
 
 
 
             }
-            //switch (filtr)
-            //{
 
-            //    //case "0 - 11.99%":
-            //    //    selectedProducts = selectedProducts.Where(p=>p.Discount >= 0 && p.Discount < 12).ToList();
-            //    //    break;
-            //    //case "12 - 18.99%":
-            //    //    selectedProducts = selectedProducts.Where(p => p.Discount >= 12 && p.Discount < 19).ToList();
-            //    //    break;
-            //    //case "19% и более":
-            //    //    selectedProducts = selectedProducts.Where(p => p.Discount >= 19).ToList();
-            //    //    break;
-
-
-            //}
             if (filtr != "Все поставщики")
             {
                 selectedProducts = selectedProducts.Where(p => p.Supplier.Name == filtr).ToList();
