@@ -171,6 +171,7 @@ namespace UP_02._01_Nikolaeva.Pages
             _product.UnitOfMeasurement = unitof;
             _product.ProductCategory = (ProductCategory)ComboCategory.SelectedItem;
             _product.QuntityInStock = quan;
+            _product.Article = null;
             SaveImg();
             if(isNew )
             {
@@ -203,7 +204,9 @@ namespace UP_02._01_Nikolaeva.Pages
             try
             {
                 Core.context.Product.Remove(_product);
+                Core.context.SaveChanges();
                 MessageHelper.ShowInfo("Товар удален");
+                NavigationService.GoBack();
             }
             catch (Exception ex)
             {
