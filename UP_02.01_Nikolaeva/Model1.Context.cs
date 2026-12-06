@@ -13,10 +13,10 @@ namespace UP_02._01_Nikolaeva
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class BikesEntities1 : DbContext
+    public partial class ToysEntities : DbContext
     {
-        public BikesEntities1()
-            : base("name=BikesEntities1")
+        public ToysEntities()
+            : base("name=ToysEntities")
         {
         }
     

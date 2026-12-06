@@ -67,7 +67,7 @@ namespace UP_02._01_Nikolaeva
         }
 
 
-        public bool DiscountOver15 => Discount >= 15;
+        public bool DiscountOver17 => Discount > 17;
         public bool IsOutOfStock => QuntityInStock <= 0;
         public bool HasDiscount => Discount > 0;
 
