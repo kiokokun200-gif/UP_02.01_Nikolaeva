@@ -73,11 +73,13 @@ namespace UP_02._01_Nikolaeva.Pages
                 "По возрастанию количества на складе",
                 "По убыванию количества на складе",
                 "По возрастанию цены",
-                "По убыванию цены"
+                "По убыванию цены",
+                "По возрастанию действующей скидки",
+                "По убыванию действующей скидки"
             };
             
             filrtList = Core.context.Supplier.Select(s => s.Name).ToList();
-            filrtList.Insert(0, "Все поставщики");
+            filrtList.Insert(0, "Все производители");
 
             ComboFiltr.ItemsSource = filrtList;
             ComboFiltr.SelectedIndex = 0;
@@ -174,24 +176,10 @@ namespace UP_02._01_Nikolaeva.Pages
 
 
             }
-            //switch (filtr)
-            //{
-
-            //    //case "0 - 11.99%":
-            //    //    selectedProducts = selectedProducts.Where(p=>p.Discount >= 0 && p.Discount < 12).ToList();
-            //    //    break;
-            //    //case "12 - 18.99%":
-            //    //    selectedProducts = selectedProducts.Where(p => p.Discount >= 12 && p.Discount < 19).ToList();
-            //    //    break;
-            //    //case "19% и более":
-            //    //    selectedProducts = selectedProducts.Where(p => p.Discount >= 19).ToList();
-            //    //    break;
-
-
-            //}
-            if (filtr != "Все поставщики")
+            
+            if (filtr != "Все производители")
             {
-                selectedProducts = selectedProducts.Where(p => p.Supplier.Name == filtr).ToList();
+                selectedProducts = selectedProducts.Where(p => p.Manufacturer.Name == filtr).ToList();
             }
 
             ListBoxProducts.ItemsSource = selectedProducts;
