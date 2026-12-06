@@ -8,7 +8,7 @@ namespace UP_02._01_Nikolaeva
 {
     public partial class User
     {
-        public string FIO => $"{LastName} {FirstName} {MiddleName}";
+        public string FIO => $"{LastName} {FirstName} {MiddleName}"; 
 
     }
 }
