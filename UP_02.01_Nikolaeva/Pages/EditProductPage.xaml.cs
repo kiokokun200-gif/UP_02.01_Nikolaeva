@@ -48,7 +48,7 @@ namespace UP_02._01_Nikolaeva.Pages
                 _product = new Product();
                 Title = "Добавление товара";
                 TxtBlckID.Visibility = Visibility.Collapsed;
-
+                BtnDelete.Visibility = Visibility.Collapsed;
             }
             DataContext = _product;
         }
