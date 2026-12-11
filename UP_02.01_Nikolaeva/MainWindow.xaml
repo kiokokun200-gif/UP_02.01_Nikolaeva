@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:UP_02._01_Nikolaeva"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800"
-        Icon="/images/picture.png">
+        Icon="/images/icon.jpg">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
@@ -14,7 +14,10 @@
         </Grid.RowDefinitions>
         <Grid x:Name="GridFIOBack" Margin="10" Grid.Row="0" >
             <TextBlock Text="{Binding FIO}" VerticalAlignment="Top" HorizontalAlignment="Right"/>
-            <Button x:Name="BtnBack" Content="Назад" HorizontalAlignment="Left" VerticalAlignment="Top" Click="BtnBack_Click"/>
+            <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" >
+                <Image Source="/images/icon.jpg" Width="30" Margin="0 0 0 5"/>
+                <Button x:Name="BtnBack" Content="Назад" Click="BtnBack_Click"/>
+            </StackPanel>
 
         </Grid>
         <Frame Grid.Row="1" x:Name="MainFrame" NavigationUIVisibility="Hidden" Source="\Pages\AuthPage.xaml" Navigated="MainFrame_Navigated"/>
