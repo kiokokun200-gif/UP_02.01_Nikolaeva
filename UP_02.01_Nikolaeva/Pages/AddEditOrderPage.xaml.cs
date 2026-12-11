@@ -36,9 +36,10 @@ namespace UP_02._01_Nikolaeva.Pages
             }
             else
             {
-                _order = new Order();
+                _order = new Order() { DateOrder = DateTime.Now, DateDelivery = DateTime.Now.AddDays(2) } ;
                 isNew = true;
                 Title = "Добавление товара";
+                BtnDelete.Visibility = Visibility.Collapsed;
 
             }
             DataContext = _order;
