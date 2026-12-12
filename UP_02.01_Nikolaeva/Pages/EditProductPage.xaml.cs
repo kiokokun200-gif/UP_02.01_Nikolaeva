@@ -74,13 +74,12 @@ namespace UP_02._01_Nikolaeva.Pages
                 var filePath = res.FileName;
                 var bitmap = new BitmapImage();
 
-                using (var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
-                {
-                    bitmap.BeginInit();
-                    bitmap.CacheOption = BitmapCacheOption.OnLoad;
-                    bitmap.StreamSource = stream;
-                    bitmap.EndInit();
-                }
+                bitmap.BeginInit();
+                bitmap.DecodePixelWidth = 300;
+                bitmap.DecodePixelHeight = 200;
+                bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                bitmap.UriSource = new Uri(filePath);
+                bitmap.EndInit();
                 bitmap.Freeze();
 
                 _coverBitmap = bitmap;
@@ -107,13 +106,7 @@ namespace UP_02._01_Nikolaeva.Pages
                 }
             }
 
-            var encoder = new JpegBitmapEncoder();
-            encoder.Frames.Add(BitmapFrame.Create(_coverBitmap));
-
-            using (var stream = new FileStream(destPath, FileMode.Create, FileAccess.Write, FileShare.None))
-            {
-                encoder.Save(stream);
-            }
+            File.Copy(_coverBitmap.UriSource.LocalPath, destPath, true);
         }
 
 
