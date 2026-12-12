@@ -188,7 +188,9 @@
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>Model1.Designer.cs</LastGenOutput>
     </EntityDeploy>
+    <None Include="docs\Er-диаграмма.pdf" />
     <None Include="docs\Блок-схема.pdf" />
+    <None Include="docs\РезервнаяКопия.pdf" />
     <None Include="docs\ТестовыеСценарииВелосипеды.pdf" />
     <None Include="Model1.edmx.diagram">
       <DependentUpon>Model1.edmx</DependentUpon>
